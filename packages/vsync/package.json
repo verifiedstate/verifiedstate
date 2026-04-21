@@ -1,0 +1,31 @@
+{
+  "name": "@verifiedstate/sync",
+  "version": "0.1.4",
+  "description": "Auto-syncs CLAUDE.md and .cursorrules so every AI tool knows what you told the others.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "vsync": "./bin/vsync.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md"
+  ],
+  "keywords": [
+    "claude",
+    "cursor",
+    "sync",
+    "ai-tools",
+    "cursorrules",
+    "claude-md",
+    "verifiedstate"
+  ],
+  "author": "VerifiedState",
+  "license": "MIT",
+  "homepage": "https://verifiedstate.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/verifiedstate/vsync"
+  }
+}

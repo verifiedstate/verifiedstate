@@ -1,0 +1,43 @@
+{
+  "name": "@proof-meter/sdk",
+  "version": "0.1.1",
+  "description": "Proof Meter SDK — cryptographic receipts for AI spend and autonomous actions",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@verifiedstate/sdk": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "keywords": [
+    "ai",
+    "billing",
+    "attestation",
+    "cryptographic",
+    "receipts",
+    "scitt",
+    "audit",
+    "proof-meter",
+    "verifiedstate",
+    "llm",
+    "agent",
+    "spend",
+    "metering"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/verifiedstate/verified-memory",
+    "directory": "packages/proofmeter-sdk"
+  },
+  "homepage": "https://proofmeter.com"
+}

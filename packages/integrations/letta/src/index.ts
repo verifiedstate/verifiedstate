@@ -1,0 +1,75 @@
+import { VerifiedStateClient } from '@verifiedstate/sdk';
+import type { ClientOptions, IngestResult, ExtractResult, VerifyResult, QueryResult } from '@verifiedstate/sdk';
+
+export interface LettaOptions extends ClientOptions {
+  namespaceId: string;
+}
+
+/**
+ * VerifiedState integration for Letta.
+ * Letta Remembers Long-Term. VerifiedState Proves It.
+ *
+ * Wraps the core SDK with Letta-specific defaults and source typing.
+ */
+export class VerifiedStateLetta {
+  private client: VerifiedStateClient;
+  private namespaceId: string;
+
+  constructor(options: LettaOptions) {
+    this.client = new VerifiedStateClient(options);
+    this.namespaceId = options.namespaceId;
+  }
+
+  /** Store content from a Letta agent and create an artifact with spans. */
+  async store(content: string, sourceId?: string): Promise<IngestResult> {
+    return this.client.ingest({
+      namespace_id: this.namespaceId,
+      content,
+      source_type: 'letta_agent',
+      source_id: sourceId,
+    });
+  }
+
+  /** Extract structured assertions from a stored artifact. */
+  async extract(artifactId: string): Promise<ExtractResult> {
+    return this.client.extract({
+      namespace_id: this.namespaceId,
+      artifact_id: artifactId,
+    });
+  }
+
+  /** Verify an assertion and produce a signed receipt. */
+  async verify(assertionId: string): Promise<VerifyResult> {
+    return this.client.verify({
+      assertion_id: assertionId,
+      namespace_id: this.namespaceId,
+    });
+  }
+
+  /** Store, extract, and verify in one call. Returns the verification receipt. */
+  async storeAndVerify(content: string, sourceId?: string): Promise<{ artifact: IngestResult; assertions: ExtractResult; receipts: VerifyResult[] }> {
+    const artifact = await this.store(content, sourceId);
+    const assertions = await this.extract(artifact.artifact_id);
+    const receipts: VerifyResult[] = [];
+    for (const id of assertions.assertion_ids) {
+      receipts.push(await this.verify(id));
+    }
+    return { artifact, assertions, receipts };
+  }
+
+  /** Query verified memory with natural language. */
+  async query(queryText: string, limit = 10): Promise<QueryResult> {
+    return this.client.query({
+      namespace_id: this.namespaceId,
+      query_text: queryText,
+      limit,
+    });
+  }
+
+  /** Get memory health for the namespace. */
+  async health() {
+    return this.client.health(this.namespaceId);
+  }
+}
+
+export default VerifiedStateLetta;

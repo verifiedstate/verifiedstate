@@ -1,0 +1,37 @@
+{
+  "name": "verifiedstate",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "description": "Open-source cryptographic ledger for AI agent memory and events",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/verifiedstate/verifiedstate"
+  },
+  "homepage": "https://proofmeter.com",
+  "bugs": {
+    "url": "https://github.com/verifiedstate/verifiedstate/issues"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "memory",
+    "cryptographic-ledger",
+    "merkle-tree",
+    "scitt",
+    "verification",
+    "mcp",
+    "proof-meter"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@verifiedstate/obsidian",
+  "version": "1.0.0",
+  "description": "Bridge your Obsidian vault to VerifiedState — verified memory for AI agents",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "vs-obsidian": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "obsidian",
+    "verifiedstate",
+    "mcp",
+    "ai-memory",
+    "knowledge-graph",
+    "verified-memory",
+    "agent-memory",
+    "obsidian-plugin",
+    "second-brain"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@verifiedstate/sdk": "^0.3.0",
+    "chokidar": "^3.6.0",
+    "gray-matter": "^4.0.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  }
+}

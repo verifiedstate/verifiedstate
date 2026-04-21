@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-04-03T18:45:02.471Z",
+  "fixture_count": 10,
+  "metrics": {
+    "extraction_recall": 1,
+    "verification_precision": 1,
+    "false_verified_rate": 0,
+    "conflict_detection_f1": 1,
+    "query_accuracy": 1,
+    "abstention_rate": 1
+  },
+  "per_fixture": {
+    "fx_001": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    },
+    "fx_002": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    },
+    "fx_003": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    },
+    "fx_004": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    },
+    "fx_005": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    },
+    "fx_006": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    },
+    "fx_007": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    },
+    "fx_008": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    },
+    "fx_009": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    },
+    "fx_010": {
+      "extraction_recall": 1,
+      "query_accuracy": 1
+    }
+  }
+}

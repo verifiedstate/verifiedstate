@@ -1,0 +1,28 @@
+{
+  "name": "@verifiedstate/llamaindex",
+  "version": "0.2.0",
+  "description": "VerifiedState integration for LlamaIndex — cryptographic receipts for every agent assertion",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "verifiedstate",
+    "llamaindex",
+    "ai-memory",
+    "verified-memory",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@verifiedstate/sdk": "^0.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

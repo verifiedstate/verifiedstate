@@ -1,0 +1,31 @@
+{
+  "name": "@verifiedstate/gstack",
+  "version": "1.0.0",
+  "description": "Verified memory for gstack parallel sprints — share trusted state across all your Claude Code sessions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "SKILL.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "gstack",
+    "verifiedstate",
+    "claude-code",
+    "parallel-sprints",
+    "verified-memory",
+    "agent-memory",
+    "mcp"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@verifiedstate/sdk": "^0.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

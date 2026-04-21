@@ -1,0 +1,191 @@
+openapi: "3.1.0"
+info:
+  title: VerifiedState Memory API
+  description: >-
+    Verified memory infrastructure for AI agents. Store, query, and verify
+    assertions with cryptographic receipts.
+  version: "0.3.0"
+servers:
+  - url: https://api.verifiedstate.ai
+paths:
+  /ingest:
+    post:
+      operationId: ingestMemory
+      summary: Store new information as verified assertions
+      description: >-
+        Ingests content, splits it into spans, and stores an artifact.
+        Follow up with /extract to pull structured assertions from spans.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [namespace_id, content, source_type]
+              properties:
+                namespace_id:
+                  type: string
+                  description: The namespace to store the content in
+                content:
+                  type: string
+                  description: The content to ingest (plain text)
+                source_type:
+                  type: string
+                  description: Source classification (e.g. "user_input", "document", "conversation")
+                source_id:
+                  type: string
+                  description: Optional external source identifier
+      responses:
+        "200":
+          description: Content ingested successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  artifact_id:
+                    type: string
+                  span_count:
+                    type: integer
+                  r2_stored:
+                    type: boolean
+  /extract:
+    post:
+      operationId: extractAssertions
+      summary: Extract structured assertions from an ingested artifact
+      description: >-
+        Uses AI to extract subject-predicate-object assertions from the
+        spans of a previously ingested artifact.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [namespace_id, artifact_id]
+              properties:
+                namespace_id:
+                  type: string
+                artifact_id:
+                  type: string
+                  description: The artifact_id returned from /ingest
+      responses:
+        "200":
+          description: Assertions extracted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  assertions_created:
+                    type: integer
+                  assertion_ids:
+                    type: array
+                    items:
+                      type: string
+  /query:
+    post:
+      operationId: queryMemory
+      summary: Query verified memory for relevant assertions
+      description: >-
+        Multi-channel retrieval (semantic, lexical, graph) across verified
+        assertions in a namespace.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [namespace_id]
+              properties:
+                namespace_id:
+                  type: string
+                query_text:
+                  type: string
+                  description: Natural language query
+                limit:
+                  type: integer
+                  description: Max results to return
+                mode:
+                  type: string
+                  enum: [current, point_in_time, trusted]
+                  description: Query mode
+                filters:
+                  type: object
+                  properties:
+                    status:
+                      type: string
+                    claim_class:
+                      type: string
+                    valid_only:
+                      type: boolean
+      responses:
+        "200":
+          description: Query results with matched assertions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  assertions:
+                    type: array
+                    items:
+                      type: object
+                  receipts:
+                    type: object
+                  total:
+                    type: integer
+                  answerable:
+                    type: boolean
+                  channels_used:
+                    type: array
+                    items:
+                      type: string
+  /verify:
+    post:
+      operationId: verifyAssertion
+      summary: Verify an assertion and get a signed receipt
+      description: >-
+        Runs the verification ladder (structural, span grounding, state
+        consistency) and produces a cryptographically signed receipt.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [assertion_id, namespace_id]
+              properties:
+                assertion_id:
+                  type: string
+                namespace_id:
+                  type: string
+      responses:
+        "200":
+          description: Verification receipt
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  receipt_id:
+                    type: string
+                  status:
+                    type: string
+                  final_confidence:
+                    type: number
+                  conflicts_found:
+                    type: boolean
+  /health/{namespace_id}:
+    get:
+      operationId: healthCheck
+      summary: Check namespace health
+      parameters:
+        - name: namespace_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Namespace health status

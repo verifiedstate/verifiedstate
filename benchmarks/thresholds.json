@@ -1,0 +1,8 @@
+{
+  "extraction_recall": 0.95,
+  "verification_precision": 0.97,
+  "false_verified_rate": 0.005,
+  "conflict_detection_f1": 0.95,
+  "query_accuracy": 0.90,
+  "abstention_rate": 0.85
+}

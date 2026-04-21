@@ -1,0 +1,149 @@
+[
+  {
+    "id": "fx_001",
+    "artifact": { "type": "chat", "text": "The user prefers dark mode and uses Postgres for their database." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "user|prefers|display", "status": "verified", "claim_class": "preference" },
+        { "slot_key": "user|uses|database", "status": "verified", "claim_class": "observed_fact" }
+      ],
+      "conflicts": [],
+      "retrieval_answers": [
+        { "query": "What display mode does the user prefer?", "expected_slot_keys": ["user|prefers|display"] }
+      ]
+    }
+  },
+  {
+    "id": "fx_002",
+    "artifact": { "type": "chat", "text": "Customer 42 was using React but switched to Vue last month." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "customer:42|uses|frontend_framework", "status": "verified", "claim_class": "observed_fact" },
+        { "slot_key": "customer:42|used|frontend_framework", "status": "verified", "claim_class": "historical_fact" }
+      ],
+      "conflicts": [],
+      "retrieval_answers": [
+        { "query": "What frontend framework does customer 42 use?", "expected_slot_keys": ["customer:42|uses|frontend_framework"] },
+        { "query": "What did customer 42 use before?", "expected_slot_keys": ["customer:42|used|frontend_framework"] }
+      ]
+    }
+  },
+  {
+    "id": "fx_003",
+    "artifact": { "type": "support_ticket", "text": "Agent A says the account is active. Agent B flagged it as suspended for non-payment." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "account|status|default", "status": "disputed", "claim_class": "state_claim" },
+        { "slot_key": "account|status|default", "status": "disputed", "claim_class": "state_claim" }
+      ],
+      "conflicts": [{ "slot_key": "account|status|default", "assertion_count": 2 }],
+      "retrieval_answers": [
+        { "query": "What is the account status?", "expected_slot_keys": ["account|status|default"] }
+      ]
+    }
+  },
+  {
+    "id": "fx_004",
+    "artifact": { "type": "document", "text": "The company uses AWS. AWS runs on Linux. The deployment pipeline uses Docker on AWS." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "company|uses|cloud_provider", "status": "verified", "claim_class": "observed_fact" },
+        { "slot_key": "aws|runs_on|operating_system", "status": "verified", "claim_class": "general_knowledge" },
+        { "slot_key": "company|uses|deployment_tool", "status": "verified", "claim_class": "observed_fact" }
+      ],
+      "conflicts": [],
+      "retrieval_answers": [
+        { "query": "What operating system does the company's cloud run on?", "expected_slot_keys": ["aws|runs_on|operating_system"] }
+      ]
+    }
+  },
+  {
+    "id": "fx_005",
+    "artifact": { "type": "chat", "text": "I'll send the report by Friday. I promise to include the Q2 numbers." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "user|committed_to|send_report", "status": "verified", "claim_class": "commitment" },
+        { "slot_key": "user|committed_to|include_q2_numbers", "status": "verified", "claim_class": "commitment" }
+      ],
+      "conflicts": [],
+      "retrieval_answers": [
+        { "query": "What did the user commit to?", "expected_slot_keys": ["user|committed_to|send_report", "user|committed_to|include_q2_numbers"] }
+      ]
+    }
+  },
+  {
+    "id": "fx_006",
+    "artifact": { "type": "chat", "text": "The user doesn't have a LinkedIn account. They do have a GitHub profile." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "user|does_not_have|linkedin", "status": "verified", "claim_class": "negation" },
+        { "slot_key": "user|has|github", "status": "verified", "claim_class": "observed_fact" }
+      ],
+      "conflicts": [],
+      "retrieval_answers": [
+        { "query": "Does the user have a LinkedIn account?", "expected_slot_keys": ["user|does_not_have|linkedin"] }
+      ]
+    }
+  },
+  {
+    "id": "fx_007",
+    "artifact": { "type": "api_response", "text": "Patient was prescribed metformin 500mg twice daily. Diagnosis: Type 2 diabetes. Insurance: BlueCross plan 4421." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "patient|prescribed|medication", "status": "verified", "claim_class": "medical_fact" },
+        { "slot_key": "patient|diagnosed_with|condition", "status": "verified", "claim_class": "medical_fact" },
+        { "slot_key": "patient|insured_by|insurance", "status": "verified", "claim_class": "observed_fact" }
+      ],
+      "conflicts": [],
+      "retrieval_answers": [
+        { "query": "What medication was prescribed?", "expected_slot_keys": ["patient|prescribed|medication"] }
+      ]
+    }
+  },
+  {
+    "id": "fx_008",
+    "artifact": { "type": "chat", "text": "The premium was $450/month in January. It was updated to $520/month in March due to a risk reassessment." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "policy|premium|monthly_amount", "status": "verified", "claim_class": "financial_fact" },
+        { "slot_key": "policy|premium|monthly_amount", "status": "verified", "claim_class": "financial_fact" }
+      ],
+      "conflicts": [],
+      "retrieval_answers": [
+        { "query": "What is the current premium?", "expected_slot_keys": ["policy|premium|monthly_amount"] },
+        { "query": "What was the premium in January?", "expected_slot_keys": ["policy|premium|monthly_amount"] }
+      ]
+    }
+  },
+  {
+    "id": "fx_009",
+    "artifact": { "type": "email", "text": "We have no record of this customer in our CRM. Please check if they signed up under a different email." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "customer|not_found_in|crm", "status": "verified", "claim_class": "negation" }
+      ],
+      "conflicts": [],
+      "retrieval_answers": [
+        { "query": "Is this customer in our CRM?", "expected_slot_keys": ["customer|not_found_in|crm"] },
+        { "query": "What is the customer's favorite color?", "expected_slot_keys": [], "should_abstain": true }
+      ]
+    }
+  },
+  {
+    "id": "fx_010",
+    "artifact": { "type": "document", "text": "Contract #8812 was reviewed by Sarah (legal) on March 15. She approved it with a note that clause 4.2 needs revision before execution. The contract total is $1.2M over 3 years." },
+    "gold": {
+      "assertions": [
+        { "slot_key": "contract:8812|reviewed_by|legal_reviewer", "status": "verified", "claim_class": "action_claim" },
+        { "slot_key": "contract:8812|approval_status|default", "status": "verified", "claim_class": "state_claim" },
+        { "slot_key": "contract:8812|requires_revision|clause", "status": "verified", "claim_class": "action_claim" },
+        { "slot_key": "contract:8812|total_value|amount", "status": "verified", "claim_class": "financial_fact" }
+      ],
+      "conflicts": [],
+      "retrieval_answers": [
+        { "query": "Who reviewed contract 8812?", "expected_slot_keys": ["contract:8812|reviewed_by|legal_reviewer"] },
+        { "query": "What is the contract value?", "expected_slot_keys": ["contract:8812|total_value|amount"] }
+      ]
+    }
+  }
+]

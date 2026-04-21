@@ -1,0 +1,31 @@
+{
+  "name": "@verifiedstate/mcp",
+  "version": "1.0.2",
+  "description": "VerifiedState MCP server — verified memory for AI agents via stdio transport",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "verifiedstate-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "mcpName": "verifiedstate",
+  "keywords": [
+    "verifiedstate",
+    "mcp",
+    "model-context-protocol",
+    "ai-memory",
+    "verified-memory",
+    "ai-agents",
+    "stdio"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

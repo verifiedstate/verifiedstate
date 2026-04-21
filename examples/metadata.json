@@ -1,0 +1,15 @@
+{
+  "name": "VerifiedState Memory",
+  "description": "An assistant with verified, persistent memory. Facts are cryptographically signed and auditable. Ask me to remember things — I'll store them with proof.",
+  "instructions_file": "system_prompt.md",
+  "openapi_file": "openapi.yaml",
+  "auth_type": "api_key",
+  "auth_header": "Authorization",
+  "auth_prefix": "Bearer",
+  "conversation_starters": [
+    "What do you remember about my projects?",
+    "Remember that I prefer TypeScript over JavaScript",
+    "What decisions have I stored recently?",
+    "Verify my last stored fact"
+  ]
+}

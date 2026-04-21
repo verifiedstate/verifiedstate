@@ -1,0 +1,17 @@
+{
+  "name": "@verifiedstate/sdk",
+  "version": "0.3.0",
+  "description": "TypeScript SDK for the VerifiedState verified memory API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "keywords": ["verifiedstate", "verified-memory", "ai-memory", "verification", "sdk"],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "agent-memory-eval",
+  "version": "1.0.0",
+  "description": "Open benchmark suite for AI agent memory systems. Tests temporal reasoning, conflict detection, multi-hop retrieval, abstention, and provenance.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": { "agent-memory-eval": "./dist/cli.js" },
+  "scripts": { "build": "tsc", "clean": "rm -rf dist" },
+  "keywords": ["ai-memory", "agent-memory", "benchmark", "evaluation", "temporal-reasoning", "conflict-detection", "verified-memory"],
+  "repository": "https://github.com/verifiedstate/agent-memory-eval",
+  "license": "Apache-2.0",
+  "dependencies": { "@verifiedstate/sdk": "^0.1.0" },
+  "devDependencies": { "typescript": "^5.5.0" }
+}

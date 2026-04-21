@@ -1,0 +1,42 @@
+{
+  "name": "@verifiedstate/sync",
+  "version": "0.1.3",
+  "description": "Bidirectional sync between CLAUDE.md and .cursorrules — your AI tools share memory",
+  "bin": {
+    "vsync": "dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@parcel/watcher": "^2.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.0.0"
+  },
+  "keywords": [
+    "claude",
+    "cursor",
+    "sync",
+    "ai",
+    "memory",
+    "claude-code",
+    "cursorrules",
+    "claude-md"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/verifiedstate/sync.git"
+  },
+  "author": "VerifiedState <hello@verifiedstate.ai>"
+}

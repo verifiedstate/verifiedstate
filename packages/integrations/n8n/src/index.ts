@@ -1,0 +1,75 @@
+import { VerifiedStateClient } from '@verifiedstate/sdk';
+import type { ClientOptions, IngestResult, ExtractResult, VerifyResult, QueryResult } from '@verifiedstate/sdk';
+
+export interface N8nOptions extends ClientOptions {
+  namespaceId: string;
+}
+
+/**
+ * VerifiedState integration for n8n.
+ * n8n Automates the Workflow. Nobody Audits the Facts.
+ *
+ * Wraps the core SDK with n8n-specific defaults and source typing.
+ */
+export class VerifiedStateN8n {
+  private client: VerifiedStateClient;
+  private namespaceId: string;
+
+  constructor(options: N8nOptions) {
+    this.client = new VerifiedStateClient(options);
+    this.namespaceId = options.namespaceId;
+  }
+
+  /** Store content from a n8n agent and create an artifact with spans. */
+  async store(content: string, sourceId?: string): Promise<IngestResult> {
+    return this.client.ingest({
+      namespace_id: this.namespaceId,
+      content,
+      source_type: 'n8n_workflow',
+      source_id: sourceId,
+    });
+  }
+
+  /** Extract structured assertions from a stored artifact. */
+  async extract(artifactId: string): Promise<ExtractResult> {
+    return this.client.extract({
+      namespace_id: this.namespaceId,
+      artifact_id: artifactId,
+    });
+  }
+
+  /** Verify an assertion and produce a signed receipt. */
+  async verify(assertionId: string): Promise<VerifyResult> {
+    return this.client.verify({
+      assertion_id: assertionId,
+      namespace_id: this.namespaceId,
+    });
+  }
+
+  /** Store, extract, and verify in one call. Returns the verification receipt. */
+  async storeAndVerify(content: string, sourceId?: string): Promise<{ artifact: IngestResult; assertions: ExtractResult; receipts: VerifyResult[] }> {
+    const artifact = await this.store(content, sourceId);
+    const assertions = await this.extract(artifact.artifact_id);
+    const receipts: VerifyResult[] = [];
+    for (const id of assertions.assertion_ids) {
+      receipts.push(await this.verify(id));
+    }
+    return { artifact, assertions, receipts };
+  }
+
+  /** Query verified memory with natural language. */
+  async query(queryText: string, limit = 10): Promise<QueryResult> {
+    return this.client.query({
+      namespace_id: this.namespaceId,
+      query_text: queryText,
+      limit,
+    });
+  }
+
+  /** Get memory health for the namespace. */
+  async health() {
+    return this.client.health(this.namespaceId);
+  }
+}
+
+export default VerifiedStateN8n;
